@@ -18,11 +18,15 @@
   .pf-card.is-link:hover .pf-card__visit{transform:none}
   .pf-card.is-link:hover .pf-card__badge{opacity:0}
 }
-@media(max-width:1000px){.pf__grid{grid-template-columns:repeat(2,1fr)}}
-/* phones: one large project per row */
+@media(max-width:1000px){.pf__grid{grid-template-columns:repeat(3,1fr)}}
+/* phones: two tall projects per row */
 @media(max-width:700px){
-  .pf__grid{grid-template-columns:1fr;gap:18px}
-  .pf-card__body{padding:14px 16px 18px;gap:8px}
-  .pf-card h3{font-size:19px}
-  .pf-card__desc{font-size:15px;line-height:1.65}
+  .pf .container{width:95%}
+  .pf__grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .pf-card{border-radius:14px}
+  .pf-card__thumb{aspect-ratio:4/5}
+  .pf-card__body{padding:12px 10px 16px;gap:8px}
+  .pf-card h3{font-size:15px}
+  .pf-card__desc{font-size:13px;line-height:1.6}
+  .pf-card__badge{width:26px;height:26px;top:7px;right:7px}
 }
