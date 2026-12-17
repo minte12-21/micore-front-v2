@@ -1,0 +1,61 @@
+.hero{position:relative;overflow:hidden;background:#06101A;--h-ink:#fff;--h-muted:rgba(240,247,252,.92);--h-accent:#47B9F2;--h-badge-bg:rgba(255,255,255,.14);--h-badge-ink:#fff;--h-badge-line:rgba(255,255,255,.3);--h-ctrl-bg:rgba(255,255,255,.16);--h-ctrl-ink:#fff;--h-ctrl-line:rgba(255,255,255,.3);--h-dot:rgba(255,255,255,.4)}
+.hero[data-tone="light"]{--h-ink:#071A2A;--h-muted:#26394B;--h-accent:#1B76A8;--h-badge-bg:rgba(255,255,255,.75);--h-badge-ink:#145A82;--h-badge-line:rgba(7,26,42,.15);--h-ctrl-bg:rgba(255,255,255,.7);--h-ctrl-ink:#145A82;--h-ctrl-line:rgba(7,26,42,.15);--h-dot:rgba(7,26,42,.3)}
+.hero__slides{display:grid}
+.hero__slide{grid-area:1/1;position:relative;display:flex;align-items:center;min-height:clamp(560px,88svh,780px);padding-top:68px;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
+.hero__slide.is-active{opacity:1;visibility:visible}
+/* the picture fills the whole hero – no overlay, no fade */
+.hero__bg{position:absolute;inset:0;background:var(--img-d) center/cover no-repeat}
+.hero__content{position:relative;z-index:2;padding-block:48px 96px}
+.hero__text{max-width:600px}
+.hero__badge{display:inline-flex;flex-wrap:wrap;gap:6px;font-size:12.5px;font-weight:700;color:var(--h-badge-ink);background:var(--h-badge-bg);border:1px solid var(--h-badge-line);backdrop-filter:blur(6px);padding:7px 14px;border-radius:99px;margin-bottom:20px}
+.hero__badge b{color:var(--gold)}
+.hero__title{font-size:clamp(36px,5.4vw,68px);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin-bottom:20px;color:var(--h-ink)}
+html[lang="am"] .hero__title{letter-spacing:0;line-height:1.25}
+.hero__line{display:block}
+.hero__accent{width:fit-content;color:var(--h-accent)}
+.hero__p{font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:var(--h-muted);max-width:500px;margin:6px 0 28px;font-weight:500}
+
+/* Desktop: original side-by-side */
+.hero__btns{display:flex;gap:12px;flex-wrap:nowrap}
+
+.hero .btn-outline{color:var(--h-ink);border-color:var(--h-badge-line);background:var(--h-badge-bg);backdrop-filter:blur(6px)}
+.hero__slide.is-active .hero__badge{animation:heroIn .6s .05s both}
+.hero__slide.is-active .hero__title{animation:heroIn .7s .15s both}
+.hero__slide.is-active .hero__p{animation:heroIn .7s .3s both}
+.hero__slide.is-active .hero__btns{animation:heroIn .7s .45s both}
+@keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+.hero__ctrl{position:absolute;left:0;right:0;bottom:24px;z-index:4}
+.hero__ctrl-in{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.hero__arrow{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--h-ctrl-bg);color:var(--h-ctrl-ink);border:1px solid var(--h-ctrl-line);backdrop-filter:blur(6px);transition:background .25s,color .25s}
+.hero__arrow--prev svg{transform:rotate(180deg)}
+@media(hover:hover){.hero__arrow:hover{background:var(--btn);border-color:var(--btn);color:#fff}}
+.hero__dots{display:flex;gap:8px}
+.hero__dot{width:10px;height:10px;border-radius:99px;background:var(--h-dot);transition:width .3s,background .3s}
+.hero__dot.is-active{width:34px;background:var(--gold)}
+
+/* (stats block styles kept for when it is switched back on) */
+.hero__stats{position:absolute;left:50%;transform:translateX(-50%);bottom:24px;z-index:3;display:flex;gap:34px}
+.hero__stat{display:flex;gap:12px;align-items:center;color:var(--h-ink)}
+.hero__stat-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--h-badge-bg);color:var(--h-accent);border:1px solid var(--h-badge-line)}
+.hero__stat strong{display:block;font-size:20px;font-weight:800;line-height:1.1}
+.hero__stat small{font-size:12px;color:var(--h-muted)}
+
+/* MOBILE: tall picture fills the hero, text at the top-left */
+@media(max-width:900px){
+  .hero__slide{align-items:flex-start;min-height:clamp(600px,90svh,860px)}
+  .hero__bg{background-image:var(--img-m)}
+  .hero__content{padding-block:12px 100px}
+  .hero__text{max-width:none}
+  .hero__badge{margin-bottom:14px}
+  .hero__title{margin-bottom:12px}
+  .hero__p{margin:0 0 18px}
+  
+  /* CHANGED: Mobile buttons stacked in one column, aligned left */
+  .hero__btns{flex-direction:column;align-items:flex-start;gap:10px;justify-content:flex-start}
+  .hero__btns .btn{padding:12px 18px;font-size:14px;gap:8px}
+  
+  .hero__ctrl-in{justify-content:center}
+}
+@media(max-width:420px){.hero__btns .btn svg{display:none}}
+@media(max-width:360px){.hero__btns .btn{font-size:12px;padding:11px 14px}}

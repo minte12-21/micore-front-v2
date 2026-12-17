@@ -1,0 +1,12 @@
+.ts__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:22px}
+.ts-card{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 18px 16px;border-top:4px solid var(--gold);}
+.ts-card__q{font-family:Georgia,serif;font-size:44px;line-height:.6;height:20px;color:var(--accent)}
+.ts-card p{font-size:14px;line-height:1.65;color:var(--ink);flex:1;font-weight:500}
+.ts-card__foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.ts-card__av{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--cream);color:#0E5C8C;font-size:13px;font-weight:800;overflow:hidden;flex:none}
+.ts-card__av img{width:100%;height:100%;object-fit:cover}
+.ts-card__foot strong{display:block;font-size:13px;color:var(--ink)}
+.ts-card__foot small{display:block;font-size:11.5px;color:var(--muted)}
+.ts-card__stars{margin-left:auto;display:flex;gap:1px;color:#E0A100}
+@media(hover:hover){.ts-card.in:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:var(--blue)}}
+@media(max-width:700px){.ts__grid{grid-template-columns:1fr}}

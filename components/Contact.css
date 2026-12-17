@@ -1,0 +1,24 @@
+.ct{background:var(--contact-bg)}
+.ct__grid{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center}
+.ct__info .section-title{margin-bottom:14px;color:var(--c-ink)}
+.ct__info .section-title em{color:var(--c-accent)}
+.ct__info>p{font-size:15.5px;line-height:1.7;color:var(--c-muted);margin-bottom:26px;max-width:390px;font-weight:500}
+.ct__info ul{display:grid;gap:13px}
+.ct__info li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:var(--c-ink);transition:transform .3s}
+.ct__info li span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--c-chip);border:1px solid rgba(255,255,255,.18);color:var(--c-accent);flex:none;transition:background .3s,color .3s}
+[data-theme="dark"] .ct__info li span{border-color:var(--line)}
+@media(hover:hover){.ct__info li:hover{transform:translateX(6px)}.ct__info li:hover span{background:var(--cream);color:#145A82}.ct__info li a:hover{text-decoration:underline;text-underline-offset:4px}}
+.ct__card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 30px 60px -24px rgba(0,20,40,.6);border-top:5px solid var(--gold)}
+.ct__card h3{font-size:19px;font-weight:800;margin-bottom:16px;color:var(--ink)}
+.ct__card form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ct__card label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--ink)}
+.ct__card .full{grid-column:1/-1}
+.ct__card input,.ct__card textarea{width:100%;font:inherit;font-size:15px;font-weight:500;padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);outline:0;resize:vertical;transition:border-color .25s,box-shadow .25s}
+.ct__card input::placeholder,.ct__card textarea::placeholder{color:var(--muted);opacity:.7}
+.ct__card input:focus,.ct__card textarea:focus{border-color:var(--btn);box-shadow:0 0 0 4px rgba(42,163,224,.22)}
+.ct__card .btn:disabled{opacity:.7;pointer-events:none}
+.ct__status{grid-column:1/-1;font-size:13.5px;font-weight:700;padding:11px 13px;border-radius:10px}
+.ct__status.ok{background:#DDF3E6;color:#0F6A3D}
+.ct__status.err{background:#FBE3E0;color:#9A1F17}
+@media(max-width:900px){.ct__grid{grid-template-columns:1fr;gap:32px}.ct__info>p{max-width:none}}
+@media(max-width:560px){.ct__card{padding:22px 16px}.ct__card form{grid-template-columns:1fr}}

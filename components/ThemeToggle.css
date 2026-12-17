@@ -1,0 +1,2 @@
+.tt{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--accent);transition:background .25s,border-color .25s,transform .25s}
+@media(hover:hover){.tt:hover{border-color:var(--accent);transform:translateY(-2px)}}

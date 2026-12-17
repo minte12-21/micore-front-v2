@@ -1,0 +1,8 @@
+.reveal{opacity:0;transition:opacity .9s cubic-bezier(.22,.8,.2,1) var(--d),transform .9s cubic-bezier(.22,.8,.2,1) var(--d)}
+.reveal[data-anim="up"]{transform:translateY(40px)}
+.reveal[data-anim="left"]{transform:translateX(-56px)}
+.reveal[data-anim="right"]{transform:translateX(56px)}
+.reveal[data-anim="zoom"]{transform:translateY(24px) scale(.92)}
+.reveal.in{opacity:1;transform:none}
+/* after the entrance, cards switch to their own quick hover transitions */
+.reveal.in.is-card{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease,background .35s}
