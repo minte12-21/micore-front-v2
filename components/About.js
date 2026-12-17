@@ -25,7 +25,7 @@ export default function About() {
           <div className="about__feats">
             {feats.map((f, i) => <div key={i} className="about__feat"><span><Icon name={icons[i]} size={22} /></span><div>{f}</div></div>)}
           </div>
-          <Link href="/team" className="btn btn-primary">{t('about.team')} <Icon name="arrow" size={16} /></Link>
+          <Link href="/team" prefetch={true} className="btn btn-primary">{t('about.team')} <Icon name="arrow" size={16} /></Link>
         </Reveal>
       </div>
     </section>

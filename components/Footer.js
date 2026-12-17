@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import Icon from './Icons';
 import Logo from './Logo';
 import { useApp } from './Providers';
@@ -32,7 +33,7 @@ export default function Footer() {
       </div>
       <div className="container ft__bar">
         <span>© {new Date().getFullYear()} Micore Solutions. {t('footer.rights')}</span>
-        <span><a href="/privacy">{t('footer.privacy')}</a><i>|</i><a href="/terms">{t('footer.terms')}</a></span>
+        <span><Link href="/privacy" prefetch={true}>{t('footer.privacy')}</Link><i>|</i><Link href="/terms" prefetch={true}>{t('footer.terms')}</Link></span>
       </div>
     </footer>
   );
