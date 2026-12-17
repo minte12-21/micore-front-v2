@@ -10,7 +10,7 @@
 .pf-card__visit{display:inline-flex;align-items:center;gap:8px;background:var(--cream);color:#071A2A;font-weight:800;font-size:13.5px;padding:11px 18px;border-radius:99px;transform:translateY(14px) scale(.9);transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
 .pf-card__body{display:flex;flex-direction:column;gap:6px;padding:15px 16px 18px;flex:1}
 .pf-card h3{font-size:16px;font-weight:800;line-height:1.3;color:var(--ink)}
-.pf-card__desc{font-size:13px;line-height:1.55;color:var(--muted);font-weight:500;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pf-card__desc{display:block;font-size:13px;line-height:1.55;color:var(--muted);font-weight:500}
 @media(hover:hover){
   .pf-card.in:hover{transform:translateY(-9px);box-shadow:var(--shadow);border-color:var(--blue)}
   .pf-card:hover .pf-card__img{transform:scale(1.1)}
@@ -18,13 +18,11 @@
   .pf-card.is-link:hover .pf-card__visit{transform:none}
   .pf-card.is-link:hover .pf-card__badge{opacity:0}
 }
-@media(max-width:1000px){.pf__grid{grid-template-columns:repeat(3,1fr)}}
-/* phones: two projects per row */
+@media(max-width:1000px){.pf__grid{grid-template-columns:repeat(2,1fr)}}
+/* phones: one large project per row */
 @media(max-width:700px){
-  .pf__grid{grid-template-columns:repeat(2,1fr);gap:11px}
-  .pf-card{border-radius:14px}
-  .pf-card__body{padding:10px 11px 13px;gap:4px}
-  .pf-card h3{font-size:13px}
-  .pf-card__desc{font-size:11.5px;-webkit-line-clamp:2}
-  .pf-card__badge{width:26px;height:26px;top:7px;right:7px}
+  .pf__grid{grid-template-columns:1fr;gap:18px}
+  .pf-card__body{padding:14px 16px 18px;gap:8px}
+  .pf-card h3{font-size:19px}
+  .pf-card__desc{font-size:15px;line-height:1.65}
 }
