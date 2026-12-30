@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import { Plus_Jakarta_Sans, Noto_Sans_Ethiopic } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import Providers from '@/components/Providers';
 import ButtonFx from '@/components/ButtonFx';
 import './globals.css';
@@ -48,6 +49,7 @@ export default function RootLayout({ children }) {
           <ButtonFx />
           {children}
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
